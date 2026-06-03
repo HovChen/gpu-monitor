@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GPU Monitor</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1>GPU Monitor</h1>
+          <p id="summary">正在连接服务器...</p>
+        </div>
+        <div class="top-actions">
+          <button id="refreshButton" class="icon-button" title="刷新" aria-label="刷新">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v6h-6"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <section id="tokenPanel" class="panel hidden">
+        <label for="tokenInput">访问令牌</label>
+        <div class="inline-form">
+          <input id="tokenInput" type="password" autocomplete="current-password" placeholder="GPU_MONITOR_TOKEN" />
+          <button id="saveTokenButton">保存</button>
+        </div>
+      </section>
+
+      <section class="status-strip" id="statusStrip"></section>
+
+      <section id="gpuGrid" class="gpu-grid" aria-live="polite"></section>
+
+      <section class="panel subscribe-panel">
+        <div class="section-head">
+          <div>
+            <h2>空闲订阅</h2>
+            <p>当某张卡连续空闲达到阈值后发送通知。</p>
+          </div>
+        </div>
+        <form id="subscribeForm" class="subscribe-form">
+          <label>
+            GPU
+            <select id="gpuSelect" required></select>
+          </label>
+          <label>
+            通知
+            <select id="channelSelect" required>
+              <option value="wechat">微信</option>
+              <option value="email">邮箱</option>
+              <option value="webhook">Webhook</option>
+            </select>
+          </label>
+          <label>
+            接收目标
+            <input id="targetInput" type="text" placeholder="邮箱 / WxPusher UID / webhook URL，可留空用 .env 默认值" />
+          </label>
+          <label>
+            冷却秒数
+            <input id="cooldownInput" type="number" min="60" step="60" value="3600" />
+          </label>
+          <button type="submit">添加订阅</button>
+        </form>
+        <div id="subscriptions" class="subscription-list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <h2>通知记录</h2>
+            <p>最近 30 条发送结果。</p>
+          </div>
+        </div>
+        <div id="events" class="event-list"></div>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
