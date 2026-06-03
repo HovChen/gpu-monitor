@@ -20,7 +20,7 @@ class Notifier:
 
     def configured_channels(self) -> dict[str, bool]:
         return {
-            "email": bool(self.config.smtp_host and (self.config.smtp_to or self.config.smtp_user)),
+            "email": bool(self.config.smtp_host),
             "wechat": bool(self.config.serverchan_sendkey or self.config.wxpusher_app_token),
             "webhook": bool(self.config.webhook_url),
         }

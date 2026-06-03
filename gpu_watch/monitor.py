@@ -139,7 +139,7 @@ class GpuMonitor:
         title = f"GPU {gpu['index']} 空闲了"
         body = "\n".join(
             [
-                f"机器: eagle-116",
+                f"机器: {self.config.node_name}",
                 f"GPU: {gpu['index']} - {gpu.get('name', '')}",
                 f"利用率: {gpu.get('utilization_gpu_percent')}%",
                 f"显存: {gpu.get('memory_used_mb')} / {gpu.get('memory_total_mb')} MB",

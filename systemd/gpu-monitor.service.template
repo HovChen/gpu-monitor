@@ -4,8 +4,9 @@ After=network-online.target
 
 [Service]
 Type=simple
-WorkingDirectory=/data/chenhuangwei/tools/gpu-monitor
-ExecStart=/usr/bin/python3 -m gpu_watch.app
+WorkingDirectory=__PROJECT_DIR__
+Environment=GPU_MONITOR_HOME=__PROJECT_DIR__
+ExecStart=__PYTHON_BIN__ -m gpu_watch.app
 Restart=always
 RestartSec=3
 

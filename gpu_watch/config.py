@@ -1,11 +1,14 @@
 from __future__ import annotations
 
 import os
+import socket
 from dataclasses import dataclass
 from pathlib import Path
 
 
-BASE_DIR = Path(__file__).resolve().parent.parent
+PACKAGE_DIR = Path(__file__).resolve().parent
+REPO_DIR = PACKAGE_DIR.parent
+APP_HOME = Path(os.getenv("GPU_MONITOR_HOME", str(REPO_DIR))).resolve()
 
 
 def load_env_file(path: Path) -> None:
@@ -37,15 +40,23 @@ def env_int(name: str, default: int) -> int:
     return int(value)
 
 
-load_env_file(BASE_DIR / ".env")
+def env_str(name: str, default: str) -> str:
+    value = os.getenv(name)
+    if value is None or value == "":
+        return default
+    return value
+
+
+load_env_file(APP_HOME / ".env")
 
 
 @dataclass(frozen=True)
 class AppConfig:
-    host: str = os.getenv("GPU_MONITOR_HOST", "0.0.0.0")
+    host: str = env_str("GPU_MONITOR_HOST", "0.0.0.0")
     port: int = env_int("GPU_MONITOR_PORT", 8765)
-    database_path: Path = Path(os.getenv("GPU_MONITOR_DB", str(BASE_DIR / "data" / "gpu_monitor.sqlite3")))
-    access_token: str = os.getenv("GPU_MONITOR_TOKEN", "")
+    node_name: str = env_str("GPU_MONITOR_NODE_NAME", socket.gethostname())
+    database_path: Path = Path(os.getenv("GPU_MONITOR_DB", str(APP_HOME / "data" / "gpu_monitor.sqlite3")))
+    access_token: str = env_str("GPU_MONITOR_TOKEN", "")
     poll_interval_seconds: int = env_int("GPU_MONITOR_POLL_SECONDS", 10)
     idle_gpu_util_percent: int = env_int("GPU_IDLE_UTIL_PERCENT", 5)
     idle_memory_used_mb: int = env_int("GPU_IDLE_MEMORY_MB", 1024)
@@ -69,7 +80,7 @@ class AppConfig:
 
     @property
     def public_base_url(self) -> str:
-        return os.getenv("GPU_MONITOR_PUBLIC_URL", f"http://127.0.0.1:{self.port}")
+        return env_str("GPU_MONITOR_PUBLIC_URL", f"http://127.0.0.1:{self.port}")
 
 
 def get_config() -> AppConfig:

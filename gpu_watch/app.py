@@ -10,13 +10,13 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs, urlparse
 
-from .config import BASE_DIR, AppConfig, get_config
+from .config import REPO_DIR, AppConfig, get_config
 from .db import Database
 from .monitor import GpuMonitor
 from .notifier import Notifier
 
 
-STATIC_DIR = BASE_DIR / "static"
+STATIC_DIR = REPO_DIR / "static"
 
 
 class GpuRequestHandler(BaseHTTPRequestHandler):
